@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF9">
+<title>사춘기, 어떻게 말 걸까 | 대화 코치</title>
+<meta name="description" content="사춘기 자녀의 지금 모습을 고르면, 오늘 실제로 쓸 수 있는 말 3가지와 하면 안 되는 말 2가지를 정리해 드립니다. 10가지 고민, 약 2분.">
+<meta property="og:title" content="사춘기, 어떻게 말 걸까">
+<meta property="og:description" content="말을 안 하는 아이 앞에서, 오늘 뭐라고 해야 할지. 10가지 고민별 실제 대사 예시.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2365C17A'/%3E%3Cpath d='M9 12h14M9 17h10' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar" id="topbar">
+    <button class="icon-btn" id="backBtn" type="button" aria-label="뒤로 가기" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="topbar__mid">
+      <span class="topbar__brand" id="topbarBrand">사춘기, 어떻게 말 걸까</span>
+      <span class="topbar__sub" id="topbarSub" hidden></span>
+    </div>
+    <div class="steps" id="steps" aria-hidden="true" hidden>
+      <i></i><i></i><i></i>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- 1. 첫 화면 -->
+    <section class="screen screen--home is-active" id="screen-home">
+      <div class="home">
+        <span class="pill">사춘기 부모를 위한 대화 연습</span>
+        <h1 class="home__title">사춘기,<br>어떻게 말 걸까</h1>
+        <p class="home__lead">말을 안 하는 아이 앞에서 오늘 뭐라고 해야 할지.<br>아이의 지금 모습을 고르면, 실제로 쓸 수 있는 말과 하면 안 되는 말을 정리해 드려요.</p>
+
+        <button class="btn btn--start" id="startBtn" type="button">
+          고민 고르고 시작하기
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <ul class="home__meta">
+          <li>10가지 고민</li>
+          <li>약 2분</li>
+          <li>로그인 없음</li>
+          <li>대화 저장 안 함</li>
+        </ul>
+
+        <div class="preview" aria-hidden="true">
+          <p class="preview__label">이런 식으로 진행돼요</p>
+          <div class="preview__bub">요즘 아이는 어느 쪽에 가장 가까운가요?</div>
+          <div class="preview__row">
+            <span class="preview__chip">방에만 있고 식탁에도 잘 안 나와요</span>
+          </div>
+          <div class="preview__row">
+            <span class="preview__chip preview__chip--on">물어보면 ‘몰라’로 끝나요</span>
+          </div>
+        </div>
+
+        <div class="home__note">
+          <strong>이렇게 쓰세요</strong>
+          <p>정답을 알려 주는 앱이 아니라, 오늘 저녁에 쓸 말을 골라 드리는 앱이에요. 아이를 탓하지도, 부모님을 탓하지도 않습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 고민 고르기 -->
+    <section class="screen screen--topics" id="screen-topics">
+      <div class="topics">
+        <h2 class="topics__title">오늘의 고민을 골라 주세요</h2>
+        <p class="topics__sub">가장 가까운 것 하나면 충분해요. 3번만 고르면 결과가 나옵니다.</p>
+        <div class="grid" id="topicGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 대화 -->
+    <section class="screen screen--talk" id="screen-talk">
+      <div class="chat" id="chat" role="log" aria-live="polite" aria-label="대화 내용"></div>
+      <div class="choices" id="choices"></div>
+      <div class="actions" id="actions" hidden></div>
+    </section>
+
+  </main>
+
+  <footer class="notice">
+    이 앱은 의학적 진단이나 치료를 대신하지 않습니다. 아이가 위험하다고 느껴지면 <a href="tel:1388">1388</a>, <a href="tel:109">109</a>로 연락하세요.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/scenarios.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
