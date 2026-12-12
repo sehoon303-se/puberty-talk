@@ -10,6 +10,7 @@
   var choicesEl = $("#choices");
   var actionsEl = $("#actions");
   var stepsEl = $("#steps");
+  var miniEl = $("#miniActions");
   var backBtn = $("#backBtn");
   var brandEl = $("#topbarBrand");
   var subEl = $("#topbarSub");
@@ -95,6 +96,7 @@
     choicesEl.innerHTML = "";
     actionsEl.hidden = true;
     actionsEl.innerHTML = "";
+    miniEl.hidden = false;
     brandEl.textContent = sc.title;
     subEl.textContent = sc.sub;
     subEl.hidden = false;
@@ -224,6 +226,7 @@
     }
 
     chat.appendChild(wrap);
+    miniEl.hidden = true;
     setSteps(3);
     setTimeout(function () {
       try { wrap.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { scrollBottom(); }
@@ -355,6 +358,15 @@
 
   /* ── 이벤트 ── */
   $("#startBtn").addEventListener("click", function () { show("topics"); });
+
+  $("#miniAgain").addEventListener("click", function () { startScenario(state.scenario.id); });
+  $("#miniOther").addEventListener("click", function () {
+    runId++;
+    choicesEl.innerHTML = "";
+    actionsEl.hidden = true;
+    chat.innerHTML = "";
+    show("topics");
+  });
 
   backBtn.addEventListener("click", function () {
     runId++;
